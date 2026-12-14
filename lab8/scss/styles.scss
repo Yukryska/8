@@ -1,0 +1,298 @@
+@use "sass:map";
+
+$primary-color: #252775;
+$secondary-color: #0076a8;
+$text-color: #272727;
+$link-hover: #005378;
+$surface: #f6f6f6;
+$white: #fff;
+
+$font-body: 18px;
+$font-small: 15px;
+$font-badge: 13px;
+$font-heading: clamp(24px, 3.4vw, 28px);
+$font-condensed: "Roboto Condensed", Arial, sans-serif;
+$font-news: "Roboto", Arial, sans-serif;
+
+$breakpoints: (
+  mobile: 576px,
+  tablet: 768px,
+  desktop: 1024px
+);
+
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+}
+
+@font-face {
+  font-family: "Roboto Condensed";
+  src: url("../fonts/roboto-condensed-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto Condensed";
+  src: url("../fonts/roboto-condensed-bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("../fonts/roboto-bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --gap: 20px;
+
+  @include respond-to(tablet) { --gap: 26px; }
+  @include respond-to(desktop) { --gap: 30px; }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: $text-color;
+  background: $white;
+  font: #{$font-body}/1.35 $font-condensed;
+}
+
+a {
+  color: $secondary-color;
+
+  &:focus-visible {
+    outline: 3px solid #e7a723;
+    outline-offset: 3px;
+  }
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.wrap {
+  width: min(1140px, calc(100% - 32px));
+  margin-inline: auto;
+
+  @include respond-to(tablet) { width: min(1140px, calc(100% - 48px)); }
+}
+
+.nav-inner, .jump-links, .footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.course-nav {
+  background: $text-color;
+  color: $white;
+  font-size: $font-small;
+
+  a {
+    display: inline-block;
+    padding-block: 9px;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover, &:focus-visible { text-decoration: underline; }
+  }
+}
+
+.section-title {
+  margin: 0 0 26px;
+  text-align: center;
+  font-size: $font-heading;
+  font-weight: 400;
+  line-height: 1.2;
+
+  a {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+}
+
+#events_container {
+  padding: 30px 0;
+  background: $primary-color;
+
+  .section-title a {
+    color: $white;
+    &:hover { color: #b9ebff; }
+  }
+}
+
+// Картки подій переносяться на наступний рядок і центруються.
+.event-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--gap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  > li {
+    flex: 0 0 100%;
+    min-width: 0;
+
+    @include respond-to(mobile) { flex-basis: calc((100% - var(--gap)) / 2); }
+    @include respond-to(desktop) { flex-basis: calc((100% - 3 * var(--gap)) / 4); }
+  }
+}
+
+.event-card h2, .news-card h3 {
+  margin: 0;
+  font-size: $font-body;
+  line-height: 21px;
+  font-weight: 700;
+}
+
+@mixin active-title {
+  color: $link-hover;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: $secondary-color;
+  background: $surface;
+  text-decoration: none;
+
+  h2 { padding: 11px 15px 14px; }
+
+  &:hover, &:focus-visible {
+    img { opacity: 1; }
+    h2 { @include active-title; }
+  }
+}
+
+.event-media {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 2.05;
+  background: $white;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: .92;
+    transition: opacity .25s ease-out;
+  }
+}
+
+.event-date {
+  margin: 0;
+  padding: 8px 10px;
+  background: $white;
+  border-bottom: 1px dotted $primary-color;
+  color: #363754;
+  text-align: center;
+  font-size: $font-small;
+
+  time { white-space: nowrap; }
+}
+
+main { padding-block: 30px 40px; }
+
+.news-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+
+  @include respond-to(tablet) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include respond-to(desktop) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.news-card {
+  min-width: 0;
+  background: $surface;
+  animation: news-appear .35s ease-out both;
+
+  a {
+    display: block;
+    color: $secondary-color;
+    text-decoration: none;
+
+    &:hover, &:focus-visible {
+      img { opacity: .72; }
+      h3 { @include active-title; }
+    }
+  }
+
+  h3 {
+    font-family: $font-news;
+    padding: 30px 15px 16px;
+  }
+}
+
+.news-media {
+  position: relative;
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-bottom: 2px solid #757575;
+    box-sizing: content-box;
+    transition: opacity .25s ease-out;
+  }
+
+  time {
+    position: absolute;
+    left: 15px;
+    bottom: 0;
+    transform: translateY(50%);
+    padding: 4px 7px;
+    background: #707070;
+    color: $white;
+    font-size: $font-badge;
+    font-weight: 700;
+    line-height: 17px;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+  }
+}
+
+@keyframes news-appear {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+  padding-block: 18px;
+  color: #51515a;
+  background: $surface;
+  font-size: $font-small;
+
+  .footer-inner { flex-wrap: wrap; }
+  p { margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-card { animation: none; }
+  .news-media img, .event-media img { transition: none; }
+}

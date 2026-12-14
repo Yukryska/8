@@ -1,0 +1,9 @@
+Roboto Condensed
+Copyright 2011 Google Inc. All Rights Reserved.
+Apache License, Version 2.0 (LICENSE.txt).
+
+Roboto
+Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic).
+SIL Open Font License, Version 1.1 (OFL-Roboto.txt).
+
+Source: Google Fonts. Local copies are packaged in WOFF format for offline use.
